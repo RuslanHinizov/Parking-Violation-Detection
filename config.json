@@ -1,0 +1,40 @@
+{
+    "cameras": [
+        {
+            "id": "cam-001",
+            "name": "Базар — Батыс жағы",
+            "rtsp_url": "rtsp://admin:Zxcv2Zxcv2@10.223.50.10:554/Streaming/Channels/101",
+            "zones_file": "zones_cam001.json",
+            "location": "ул. Абая, 10 — Запад",
+            "gps_coords": "51.146911, 71.379639"
+        },
+        {
+            "id": "cam-002",
+            "name": "Базар — Шығыс жағы",
+            "rtsp_url": "rtsp://admin:Zxcv2Zxcv2@10.223.50.11:554/Streaming/Channels/101",
+            "zones_file": "zones_cam002.json",
+            "location": "ул. Абая, 10 — Восток",
+            "gps_coords": "51.146920, 71.379700"
+        },
+        {
+            "id": "cam-003",
+            "name": "Базар — Оңтүстік жағы",
+            "rtsp_url": "rtsp://admin:Zxcv2Zxcv2@10.223.50.12:554/Streaming/Channels/101",
+            "zones_file": "zones_cam003.json",
+            "location": "ул. Абая, 10 — Юг",
+            "gps_coords": "51.146900, 71.379580"
+        }
+    ],
+    "yolo_model": "yolo11m.engine",
+    "vehicle_classes": [
+        "car",
+        "truck",
+        "bus",
+        "motorcycle"
+    ],
+    "confidence_threshold": 0.4,
+    "violation_duration": 300,
+    "frame_skip": 2,
+    "save_violation_photos": true,
+    "batch_size": 3
+}

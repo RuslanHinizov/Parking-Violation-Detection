@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тұрақ бұзушылықтарын анықтау жүйесі — Басқару панелі</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">🅿️</div>
+            <span class="logo-text">ПаркКүзет</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-tab="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                </svg>
+                <span>Басқару панелі</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="violations">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span>Бұзушылықтар</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="zones">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" />
+                </svg>
+                <span>Аймақтар</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                </svg>
+                <span>Баптаулар</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="status-indicator" id="systemStatus">
+                <span class="status-dot"></span>
+                <span>Жүйе</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1 id="pageTitle">Басқару панелі</h1>
+                <p class="header-subtitle" id="currentTime"></p>
+            </div>
+            <div class="header-right">
+                <div class="header-badge" id="engineBadge">
+                    <span class="badge-dot"></span>
+                    <span id="engineLabel">—</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab: Dashboard -->
+        <section class="tab-content active" id="tab-dashboard">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-violations">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTotal">0</span>
+                        <span class="stat-label">Барлық бұзушылықтар</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-today">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statToday">0</span>
+                        <span class="stat-label">Бүгін</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-zone">
+                    <div class="stat-icon">🚗</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statInZone">0</span>
+                        <span class="stat-label">Аймақта қазір</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-fps">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statFps">0</span>
+                        <span class="stat-label">FPS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video + Recent Violations -->
+            <div class="dashboard-grid">
+                <div class="video-main-area">
+                    <!-- Active camera (large view) -->
+                    <div class="video-container glass-card" id="activeVideoCard">
+                        <div class="card-header">
+                            <h3>📹 <span id="activeCameraName">Камера</span></h3>
+                            <span class="live-badge">● ТІКЕЛЕЙ</span>
+                        </div>
+                        <div class="video-wrapper">
+                            <img id="videoStream" src="/video_feed" alt="Live Feed">
+                            <div id="wsLatencyBadge" class="ws-latency-badge" style="display:none;">WS</div>
+                        </div>
+                        <div class="video-info">
+                            <span>Инференс: <strong id="inferenceMs">0</strong>мс</span>
+                            <span>FPS: <strong id="activeFps">0</strong></span>
+                            <span>МТН: <strong id="plateStatus">—</strong></span>
+                        </div>
+                    </div>
+                    <!-- Camera thumbnails row -->
+                    <div class="camera-thumbnails" id="cameraThumbnails">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="recent-violations glass-card">
+                    <div class="card-header">
+                        <h3>🚨 Соңғы бұзушылықтар</h3>
+                    </div>
+                    <div class="violations-list" id="recentViolationsList">
+                        <div class="empty-state">Бұзушылықтар әлі жоқ</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Violations -->
+        <section class="tab-content" id="tab-violations">
+            <div class="violations-header">
+                <h2>Барлық бұзушылықтар</h2>
+                <div class="violations-actions">
+                    <button class="btn btn-outline" onclick="refreshViolations()">🔄 Жаңарту</button>
+                </div>
+            </div>
+            <div class="violations-grid" id="violationsGrid">
+                <div class="empty-state">Жүктелуде...</div>
+            </div>
+        </section>
+
+        <!-- Tab: Zones -->
+        <section class="tab-content" id="tab-zones">
+            <div class="zones-layout">
+                <div class="zone-draw-area glass-card">
+                    <div class="card-header">
+                        <h3>🗺️ Аймақтарды сызу</h3>
+                        <div style="display:flex;gap:8px;">
+                            <button class="btn btn-outline" onclick="zoneUndo()">↩ Болдырмау</button>
+                            <button class="btn btn-outline" onclick="zoneClear()">🗑 Тазалау</button>
+                            <button class="btn btn-primary" onclick="zoneAdd()">✅ Аймақ қосу</button>
+                        </div>
+                    </div>
+                    <div class="zone-canvas-wrapper">
+                        <canvas id="zoneCanvas"></canvas>
+                        <div class="zone-hint" id="zoneHint">«Суретті жаңарту» батырмасын басыңыз, содан кейін аймақ жасау үшін суретке басыңыз</div>
+                    </div>
+                    <div class="zone-toolbar">
+                        <div class="zone-camera-select">
+                            <label>Камера:</label>
+                            <select id="zoneCameraSelect" class="form-input" style="width:200px;padding:8px 12px;" onchange="zoneLoadSnapshot()">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <button class="btn btn-outline" onclick="zoneLoadSnapshot()">📷 Суретті жаңарту</button>
+                        <div class="zone-name-input">
+                            <label>Аймақ атауы:</label>
+                            <input type="text" id="zoneNameInput" class="form-input" value="ZONE_1"
+                                style="width:140px;padding:8px 12px;">
+                        </div>
+                        <div class="zone-color-input">
+                            <label>Түс:</label>
+                            <input type="color" id="zoneColorInput" value="#ff0000"
+                                style="width:40px;height:34px;border:none;cursor:pointer;">
+                        </div>
+                        <span class="zone-point-count" id="zonePointCount">Нүктелер: 0</span>
+                    </div>
+                </div>
+                <div class="zone-list-panel glass-card">
+                    <div class="card-header">
+                        <h3>📋 Ағымдағы аймақтар</h3>
+                        <button class="btn btn-primary" onclick="zoneSaveAll()"
+                            style="padding:8px 16px;font-size:13px;">💾 Сақтау</button>
+                    </div>
+                    <div id="zoneList" class="zone-list">
+                        <div class="empty-state">Жүктелуде...</div>
+                    </div>
+                    <div id="zoneSavedMsg" class="save-msg" style="display:none;padding:12px 20px;">✅ Аймақтар сақталды!
+                        (жүйені қайта іске қосыңыз)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Settings -->
+        <section class="tab-content" id="tab-settings">
+            <!-- Camera Management -->
+            <div class="settings-container glass-card">
+                <div class="card-header">
+                    <h3>📹 Камераларды басқару / Управление камерами</h3>
+                </div>
+                <div id="camerasList" class="camera-manager-list">
+                    <!-- Populated dynamically -->
+                </div>
+                <button type="button" class="btn btn-success" id="btnAddCamera" style="margin-top:12px;">
+                    + Жаңа камера қосу / Добавить камеру
+                </button>
+            </div>
+
+            <!-- General Settings -->
+            <div class="settings-container glass-card" style="margin-top:16px;">
+                <div class="card-header">
+                    <h3>⚙️ Жүйе баптаулары</h3>
+                </div>
+                <form id="settingsForm" class="settings-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Бұзушылық шегі (сек)</label>
+                            <input type="number" id="cfgDuration" class="form-input" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Сенімділік шегі</label>
+                            <input type="number" id="cfgConfidence" class="form-input" step="0.05" min="0.1" max="1.0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>YOLO моделі</label>
+                        <input type="text" id="cfgModel" class="form-input" readonly>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 Баптауларды сақтау</button>
+                    <div id="settingsSaved" class="save-msg" style="display:none;">✅ Сақталды! (жүйені қайта іске қосыңыз)</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ─── Tab Navigation ─────────────────────────────────────────────
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tab = item.dataset.tab;
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.getElementById('tab-' + tab).classList.add('active');
+                const titles = { dashboard: 'Басқару панелі', violations: 'Бұзушылықтар', zones: 'Аймақтарды басқару', settings: 'Баптаулар' };
+                document.getElementById('pageTitle').textContent = titles[tab] || tab;
+                if (tab === 'violations') refreshViolations();
+                if (tab === 'zones') { zoneLoadSnapshot(); zoneLoadList(); }
+                if (tab === 'settings') loadSettings();
+            });
+        });
+
+        // ─── Multi-Camera State ──────────────────────────────────────
+        let cameras = [];
+        let activeCameraId = null;
+        let videoWs = null;
+        let prevBlobUrl = null;
+
+        async function loadCameras() {
+            try {
+                const resp = await fetch('/api/cameras');
+                cameras = await resp.json();
+                if (cameras.length > 0 && !activeCameraId) {
+                    activeCameraId = cameras[0].id;
+                }
+                renderCameraThumbnails();
+                populateZoneCameraSelect();
+                populateCamerasList();
+            } catch(e) {
+                console.error('Failed to load cameras:', e);
+            }
+        }
+
+        function renderCameraThumbnails() {
+            const container = document.getElementById('cameraThumbnails');
+            if (!container) return;
+            let html = '';
+            cameras.forEach(cam => {
+                const isActive = cam.id === activeCameraId;
+                html += `
+                    <div class="camera-thumb ${isActive ? 'active' : ''}" data-cam-id="${cam.id}" onclick="switchCamera('${cam.id}')">
+                        <img src="/video_feed/${cam.id}" alt="${cam.name}" class="thumb-img">
+                        <div class="thumb-overlay">
+                            <span class="thumb-name">${cam.name}</span>
+                            <span class="thumb-fps" id="thumbFps-${cam.id}">— FPS</span>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function switchCamera(camId) {
+            activeCameraId = camId;
+            // Update active state on thumbnails
+            document.querySelectorAll('.camera-thumb').forEach(el => {
+                el.classList.toggle('active', el.dataset.camId === camId);
+            });
+            // Update header
+            const cam = cameras.find(c => c.id === camId);
+            if (cam) document.getElementById('activeCameraName').textContent = cam.name;
+            // Reconnect video WebSocket
+            connectVideoWS(camId);
+        }
+
+        function populateZoneCameraSelect() {
+            const sel = document.getElementById('zoneCameraSelect');
+            if (!sel) return;
+            sel.innerHTML = '';
+            cameras.forEach(cam => {
+                const opt = document.createElement('option');
+                opt.value = cam.id;
+                opt.textContent = cam.name;
+                sel.appendChild(opt);
+            });
+        }
+
+        function populateCamerasList() {
+            const container = document.getElementById('camerasList');
+            if (!container) return;
+            if (cameras.length === 0) {
+                container.innerHTML = '<span style="color:var(--text-muted)">Камералар жоқ / Нет камер</span>';
+                return;
+            }
+            let html = '';
+            cameras.forEach(cam => {
+                html += `<div class="cam-manage-card" data-cam-id="${cam.id}">
+                    <div class="cam-manage-header">
+                        <span class="cam-manage-id">${cam.id}</span>
+                        <button type="button" class="btn-icon btn-delete-cam" onclick="deleteCamera('${cam.id}')" title="Жою / Удалить">✕</button>
+                    </div>
+                    <div class="cam-manage-fields">
+                        <div class="cam-field">
+                            <label>Атауы / Название</label>
+                            <input type="text" class="form-input cam-name" value="${cam.name || ''}" placeholder="Camera name">
+                        </div>
+                        <div class="cam-field">
+                            <label>RTSP URL</label>
+                            <input type="text" class="form-input cam-rtsp" value="${cam.rtsp_url || ''}" placeholder="rtsp://user:pass@ip:554/stream">
+                        </div>
+                        <div class="cam-field">
+                            <label>Орны / Расположение</label>
+                            <input type="text" class="form-input cam-location" value="${cam.location || ''}" placeholder="Location">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="saveCamera('${cam.id}')">💾 Сақтау</button>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function saveCamera(camId) {
+            const card = document.querySelector(`.cam-manage-card[data-cam-id="${camId}"]`);
+            if (!card) return;
+            const data = {
+                name: card.querySelector('.cam-name').value.trim(),
+                rtsp_url: card.querySelector('.cam-rtsp').value.trim(),
+                location: card.querySelector('.cam-location').value.trim(),
+            };
+            if (!data.rtsp_url) {
+                alert('RTSP URL қажет / RTSP URL обязателен');
+                return;
+            }
+            fetch(`/api/cameras/${camId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(r => r.json()).then(res => {
+                if (res.status === 'ok') {
+                    showCamToast('Сақталды / Сохранено!');
+                    loadCameras().then(() => { populateCamerasList(); });
+                } else {
+                    alert(res.message || 'Error');
+                }
+            });
+        }
+
+        function deleteCamera(camId) {
+            if (!confirm(`"${camId}" камерасын жою / Удалить камеру "${camId}"?`)) return;
+            fetch(`/api/cameras/${camId}`, { method: 'DELETE' })
+                .then(r => r.json()).then(res => {
+                    if (res.status === 'ok') {
+                        showCamToast('Жойылды / Удалено!');
+                        loadCameras().then(() => {
+                            populateCamerasList();
+                            if (cameras.length > 0) switchCamera(cameras[0].id);
+                        });
+                    } else {
+                        alert(res.message || 'Error');
+                    }
+                });
+        }
+
+        function addNewCamera() {
+            const container = document.getElementById('camerasList');
+            // Check if add form already exists
+            if (document.getElementById('newCamForm')) return;
+            const formHtml = `<div class="cam-manage-card cam-new-card" id="newCamForm">
+                <div class="cam-manage-header">
+                    <span class="cam-manage-id" style="color:var(--accent);">Жаңа камера / Новая камера</span>
+                    <button type="button" class="btn-icon btn-delete-cam" onclick="document.getElementById('newCamForm').remove()" title="Бас тарту / Отмена">✕</button>
+                </div>
+                <div class="cam-manage-fields">
+                    <div class="cam-field">
+                        <label>Атауы / Название</label>
+                        <input type="text" class="form-input" id="newCamName" placeholder="Camera name">
+                    </div>
+                    <div class="cam-field">
+                        <label>RTSP URL *</label>
+                        <input type="text" class="form-input" id="newCamRtsp" placeholder="rtsp://user:pass@ip:554/stream">
+                    </div>
+                    <div class="cam-field">
+                        <label>Орны / Расположение</label>
+                        <input type="text" class="form-input" id="newCamLocation" placeholder="Location">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-success btn-sm" onclick="submitNewCamera()">✓ Қосу / Добавить</button>
+            </div>`;
+            container.insertAdjacentHTML('beforeend', formHtml);
+            document.getElementById('newCamRtsp').focus();
+        }
+
+        function submitNewCamera() {
+            const rtsp = document.getElementById('newCamRtsp').value.trim();
+            const name = document.getElementById('newCamName').value.trim();
+            const location = document.getElementById('newCamLocation').value.trim();
+            if (!rtsp) {
+                alert('RTSP URL қажет / RTSP URL обязателен');
+                return;
+            }
+            fetch('/api/cameras', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name || undefined, rtsp_url: rtsp, location: location || undefined })
+            }).then(r => r.json()).then(res => {
+                if (res.status === 'ok') {
+                    showCamToast(`Камера қосылды: ${res.camera.id}`);
+                    loadCameras().then(() => { populateCamerasList(); });
+                } else {
+                    alert(res.message || 'Error');
+                }
+            });
+        }
+
+        function showCamToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'cam-toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2500);
+        }
+
+        document.getElementById('btnAddCamera').addEventListener('click', addNewCamera);
+
+        // ─── Clock ──────────────────────────────────────────────────────
+        function updateClock() {
+            const now = new Date();
+            const opts = { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('currentTime').textContent = now.toLocaleDateString('kk-KZ', opts);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ─── Stats Update (shared by WS and polling) ────────────────────
+        function applyStats(data) {
+            document.getElementById('statTotal').textContent = data.total_violations;
+            document.getElementById('statToday').textContent = data.today_violations;
+            document.getElementById('statInZone').textContent = data.in_zone_count;
+            document.getElementById('statFps').textContent = data.fps;
+            document.getElementById('inferenceMs').textContent = Math.round(data.inference_ms);
+            document.getElementById('engineLabel').textContent = data.engine_type;
+            document.getElementById('plateStatus').textContent = data.plate_ready ? 'Қосулы' : 'Өшірулі';
+
+            // Per-camera stats
+            if (data.cameras) {
+                for (const [camId, camStats] of Object.entries(data.cameras)) {
+                    const fpsEl = document.getElementById('thumbFps-' + camId);
+                    if (fpsEl) fpsEl.textContent = camStats.fps + ' FPS';
+                }
+                // Active camera FPS
+                if (activeCameraId && data.cameras[activeCameraId]) {
+                    const active = data.cameras[activeCameraId];
+                    document.getElementById('activeFps').textContent = active.fps;
+                    document.getElementById('inferenceMs').textContent = Math.round(active.inference_ms);
+                }
+            }
+
+            const statusEl = document.getElementById('systemStatus');
+            if (data.running) { statusEl.classList.add('online'); statusEl.classList.remove('offline'); }
+            else { statusEl.classList.add('offline'); statusEl.classList.remove('online'); }
+            if (data.in_zone_count > 0) document.querySelector('.stat-zone').classList.add('pulse');
+            else document.querySelector('.stat-zone').classList.remove('pulse');
+        }
+
+        // ─── WebSocket Video Stream (per-camera) ─────────────────────
+        function connectVideoWS(cameraId) {
+            const img = document.getElementById('videoStream');
+            const badge = document.getElementById('wsLatencyBadge');
+
+            // Close existing connection
+            if (videoWs) {
+                videoWs.onclose = null;
+                videoWs.close();
+                videoWs = null;
+            }
+
+            // Set MJPEG fallback immediately
+            img.src = '/video_feed/' + cameraId;
+
+            const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const ws = new WebSocket(proto + '//' + location.host + '/ws/video/' + cameraId);
+            ws.binaryType = 'arraybuffer';
+            videoWs = ws;
+
+            ws.onopen = () => {
+                img.removeAttribute('src');
+                badge.style.display = 'block';
+            };
+
+            ws.onmessage = (event) => {
+                const blob = new Blob([event.data], { type: 'image/jpeg' });
+                const url = URL.createObjectURL(blob);
+                const old = prevBlobUrl;
+                img.onload = () => { if (old) URL.revokeObjectURL(old); };
+                img.src = url;
+                prevBlobUrl = url;
+            };
+
+            ws.onclose = () => {
+                badge.style.display = 'none';
+                img.src = '/video_feed/' + cameraId;
+                if (prevBlobUrl) { URL.revokeObjectURL(prevBlobUrl); prevBlobUrl = null; }
+                // Auto-reconnect
+                setTimeout(() => {
+                    if (activeCameraId === cameraId) connectVideoWS(cameraId);
+                }, 2000);
+            };
+
+            ws.onerror = () => ws.close();
+        }
+
+        // ─── WebSocket Stats Stream ─────────────────────────────────────
+        (function initStatsWS() {
+            let reconnectDelay = 1000;
+            let pollingFallback = null;
+
+            function startPollingFallback() {
+                if (pollingFallback) return;
+                pollingFallback = setInterval(() => {
+                    fetch('/api/stats').then(r => r.json()).then(applyStats).catch(() => {});
+                }, 1500);
+            }
+
+            function connect() {
+                const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const ws = new WebSocket(proto + '//' + location.host + '/ws/stats');
+
+                ws.onopen = () => {
+                    reconnectDelay = 1000;
+                    if (pollingFallback) { clearInterval(pollingFallback); pollingFallback = null; }
+                };
+
+                ws.onmessage = (event) => {
+                    try { applyStats(JSON.parse(event.data)); } catch(e) {}
+                };
+
+                ws.onclose = () => {
+                    startPollingFallback();
+                    setTimeout(connect, reconnectDelay);
+                    reconnectDelay = Math.min(reconnectDelay * 2, 10000);
+                };
+
+                ws.onerror = () => ws.close();
+            }
+
+            connect();
+            // Start polling immediately as backup until WS connects
+            fetch('/api/stats').then(r => r.json()).then(applyStats).catch(() => {});
+        })();
+
+        // ─── Recent Violations (Dashboard) ──────────────────────────────
+        function fetchRecentViolations() {
+            fetch('/api/violations').then(r => r.json()).then(data => {
+                const list = document.getElementById('recentViolationsList');
+                if (data.length === 0) {
+                    list.innerHTML = '<div class="empty-state">Бұзушылықтар әлі жоқ</div>';
+                    return;
+                }
+                let html = '';
+                data.slice(0, 8).forEach(v => {
+                    const photo = v['Фото'] || '';
+                    const filename = photo.split(/[\\\/]/).pop();
+                    const thumbUrl = filename ? '/api/violation_photo/' + filename : '';
+                    html += `
+                        <div class="violation-item">
+                            ${thumbUrl ? '<img src="' + thumbUrl + '" class="violation-thumb" loading="lazy">' : '<div class="violation-thumb-empty">📷</div>'}
+                            <div class="violation-details">
+                                <strong>${v['ГРЗ'] || '—'}</strong>
+                                <span>${v['Класс_ТС'] || ''} • ${v['Зона'] || ''}</span>
+                                <span class="violation-time">${v['Дата/время'] || ''} • ${v['Длительность_сек'] || ''}с</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+            }).catch(() => { });
+        }
+        setInterval(fetchRecentViolations, 5000);
+        fetchRecentViolations();
+
+        // ─── Violations Grid (full page) ────────────────────────────────
+        function refreshViolations() {
+            fetch('/api/violations').then(r => r.json()).then(data => {
+                const grid = document.getElementById('violationsGrid');
+                if (data.length === 0) {
+                    grid.innerHTML = '<div class="empty-state">Бұзушылықтар жоқ</div>';
+                    return;
+                }
+                let html = '';
+                data.forEach(v => {
+                    const photo = v['Фото'] || '';
+                    const filename = photo.split(/[\\\/]/).pop();
+                    const thumbUrl = filename ? '/api/violation_photo/' + filename : '';
+                    html += `
+                        <div class="violation-card-full glass-card">
+                            ${thumbUrl
+                            ? '<img src="' + thumbUrl + '" class="violation-card-img" loading="lazy" onclick="openPhoto(this.src)">'
+                            : '<div class="violation-card-img-empty">📷 Фото жоқ</div>'}
+                            <div class="violation-card-body">
+                                <div class="vc-plate">${v['ГРЗ'] || 'АНЫҚТАЛМАДЫ'}</div>
+                                <div class="vc-meta">${v['Класс_ТС'] || ''} • ${v['Зона'] || ''}</div>
+                                <div class="vc-meta">${v['Камера'] || ''}</div>
+                                <div class="vc-time">${v['Дата/время'] || ''}</div>
+                                <div class="vc-duration">${v['Длительность_сек'] || ''}с аймақта</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML = html;
+            }).catch(() => { });
+        }
+
+        // ─── Photo Lightbox ─────────────────────────────────────────────
+        function openPhoto(src) {
+            const overlay = document.createElement('div');
+            overlay.className = 'lightbox';
+            overlay.innerHTML = `<img src="${src}"><span class="lightbox-close" onclick="this.parentElement.remove()">✕</span>`;
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+            document.body.appendChild(overlay);
+        }
+
+        // ─── Settings ───────────────────────────────────────────────────
+        function loadSettings() {
+            fetch('/api/config').then(r => r.json()).then(cfg => {
+                document.getElementById('cfgDuration').value = cfg.violation_duration || 300;
+                document.getElementById('cfgConfidence').value = cfg.confidence_threshold || 0.4;
+                document.getElementById('cfgModel').value = cfg.yolo_model || '';
+            });
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            fetch('/api/config').then(r => r.json()).then(existingCfg => {
+                existingCfg.violation_duration = parseInt(document.getElementById('cfgDuration').value);
+                existingCfg.confidence_threshold = parseFloat(document.getElementById('cfgConfidence').value);
+                fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(existingCfg) })
+                    .then(r => r.json()).then(() => {
+                        document.getElementById('settingsSaved').style.display = 'block';
+                        setTimeout(() => { document.getElementById('settingsSaved').style.display = 'none'; }, 3000);
+                    });
+            });
+        });
+
+        // ─── Zone Drawing ───────────────────────────────────────────────
+        let zonePoints = [];
+        let zoneImage = null;
+        let zoneImageW = 0, zoneImageH = 0;
+        let allZones = [];
+
+        const zoneCanvas = document.getElementById('zoneCanvas');
+        const zoneCtx = zoneCanvas.getContext('2d');
+
+        function zoneLoadSnapshot() {
+            const sel = document.getElementById('zoneCameraSelect');
+            const camId = sel ? sel.value : (activeCameraId || '');
+            document.getElementById('zoneHint').textContent = 'Сурет жүктелуде...';
+            fetch('/api/snapshot/' + camId + '?t=' + Date.now()).then(r => {
+                if (!r.ok || r.status === 204) {
+                    document.getElementById('zoneHint').textContent = 'Камера әлі дайын емес. 10 секундтан кейін қайталаңыз.';
+                    document.getElementById('zoneHint').style.display = 'flex';
+                    return null;
+                }
+                return r.blob();
+            }).then(blob => {
+                if (!blob) return;
+                document.getElementById('zoneHint').style.display = 'none';
+                const url = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = function () {
+                    zoneImage = img;
+                    zoneImageW = img.naturalWidth;
+                    zoneImageH = img.naturalHeight;
+                    const wrapper = document.querySelector('.zone-canvas-wrapper');
+                    const maxW = wrapper.clientWidth;
+                    const ratio = maxW / zoneImageW;
+                    zoneCanvas.width = maxW;
+                    zoneCanvas.height = Math.round(zoneImageH * ratio);
+                    zoneRedraw();
+                    URL.revokeObjectURL(url);
+                };
+                img.src = url;
+            }).catch(() => {
+                document.getElementById('zoneHint').textContent = 'Суретті жүктеу қатесі.';
+                document.getElementById('zoneHint').style.display = 'flex';
+            });
+        }
+
+        function zoneRedraw() {
+            if (!zoneImage) return;
+            zoneCtx.clearRect(0, 0, zoneCanvas.width, zoneCanvas.height);
+            zoneCtx.drawImage(zoneImage, 0, 0, zoneCanvas.width, zoneCanvas.height);
+
+            // Draw existing zones
+            allZones.forEach((z, idx) => {
+                const pts = z.points;
+                if (pts.length < 2) return;
+                const sx = zoneCanvas.width / zoneImageW;
+                const sy = zoneCanvas.height / zoneImageH;
+                zoneCtx.beginPath();
+                zoneCtx.moveTo(pts[0][0] * sx, pts[0][1] * sy);
+                for (let i = 1; i < pts.length; i++) zoneCtx.lineTo(pts[i][0] * sx, pts[i][1] * sy);
+                zoneCtx.closePath();
+                zoneCtx.strokeStyle = 'rgba(255,255,0,0.7)';
+                zoneCtx.lineWidth = 2;
+                zoneCtx.stroke();
+                zoneCtx.fillStyle = 'rgba(255,255,0,0.1)';
+                zoneCtx.fill();
+                // Label
+                zoneCtx.fillStyle = '#ff0';
+                zoneCtx.font = '14px Inter, sans-serif';
+                zoneCtx.fillText(z.name || ('Zone ' + (idx + 1)), pts[0][0] * sx + 4, pts[0][1] * sy - 6);
+            });
+
+            // Draw current points
+            if (zonePoints.length > 0) {
+                const color = document.getElementById('zoneColorInput').value || '#ff0000';
+                zoneCtx.beginPath();
+                zoneCtx.moveTo(zonePoints[0].x, zonePoints[0].y);
+                for (let i = 1; i < zonePoints.length; i++) zoneCtx.lineTo(zonePoints[i].x, zonePoints[i].y);
+                if (zonePoints.length > 2) zoneCtx.closePath();
+                zoneCtx.strokeStyle = color;
+                zoneCtx.lineWidth = 2;
+                zoneCtx.stroke();
+                zoneCtx.fillStyle = color + '22';
+                zoneCtx.fill();
+                // Points
+                zonePoints.forEach((p, i) => {
+                    zoneCtx.beginPath();
+                    zoneCtx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+                    zoneCtx.fillStyle = i === 0 ? '#0f0' : color;
+                    zoneCtx.fill();
+                    zoneCtx.strokeStyle = '#fff';
+                    zoneCtx.lineWidth = 1;
+                    zoneCtx.stroke();
+                });
+            }
+            document.getElementById('zonePointCount').textContent = 'Нүктелер:' + zonePoints.length;
+        }
+
+        zoneCanvas.addEventListener('click', (e) => {
+            if (!zoneImage) { zoneLoadSnapshot(); return; }
+            const rect = zoneCanvas.getBoundingClientRect();
+            const scaleX = zoneCanvas.width / rect.width;
+            const scaleY = zoneCanvas.height / rect.height;
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+            zonePoints.push({ x, y });
+            zoneRedraw();
+        });
+
+        function zoneUndo() {
+            zonePoints.pop();
+            zoneRedraw();
+        }
+
+        function zoneClear() {
+            zonePoints = [];
+            zoneRedraw();
+        }
+
+        function segmentsIntersect(p1, p2, p3, p4) {
+            function cross(o, a, b) { return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0]); }
+            const d1=cross(p3,p4,p1), d2=cross(p3,p4,p2), d3=cross(p1,p2,p3), d4=cross(p1,p2,p4);
+            return ((d1>0&&d2<0)||(d1<0&&d2>0)) && ((d3>0&&d4<0)||(d3<0&&d4>0));
+        }
+        function isPolygonSelfIntersecting(pts) {
+            const n = pts.length;
+            if (n < 4) return false;
+            for (let i=0; i<n; i++) {
+                for (let j=i+2; j<n; j++) {
+                    if (i===0 && j===n-1) continue;
+                    if (segmentsIntersect(pts[i], pts[(i+1)%n], pts[j], pts[(j+1)%n])) return true;
+                }
+            }
+            return false;
+        }
+
+        function zoneAdd() {
+            if (zonePoints.length < 3) { alert('Кемінде 3 нүкте қажет!'); return; }
+            const sx = zoneImageW / zoneCanvas.width;
+            const sy = zoneImageH / zoneCanvas.height;
+            const realPoints = zonePoints.map(p => [Math.round(p.x * sx), Math.round(p.y * sy)]);
+            if (isPolygonSelfIntersecting(realPoints)) {
+                alert('Полигон өзін-өзі қиып өтеді! Нүктелерді қайта сызыңыз.');
+                return;
+            }
+            const colorHex = document.getElementById('zoneColorInput').value;
+            const r = parseInt(colorHex.substr(1, 2), 16);
+            const g = parseInt(colorHex.substr(3, 2), 16);
+            const b = parseInt(colorHex.substr(5, 2), 16);
+            allZones.push({
+                name: document.getElementById('zoneNameInput').value || 'ZONE_' + (allZones.length + 1),
+                points: realPoints,
+                color: [b, g, r],
+            });
+            zonePoints = [];
+            document.getElementById('zoneNameInput').value = 'ZONE_' + (allZones.length + 1);
+            zoneRedraw();
+            zoneRenderList();
+        }
+
+        function zoneDelete(idx) {
+            allZones.splice(idx, 1);
+            zoneRedraw();
+            zoneRenderList();
+        }
+
+        function zoneSaveAll() {
+            const sel = document.getElementById('zoneCameraSelect');
+            const camId = sel ? sel.value : (activeCameraId || '');
+            const saveData = { zones: allZones };
+            fetch('/api/zones/' + camId, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(saveData) })
+                .then(r => {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                })
+                .then(() => {
+                    document.getElementById('zoneSavedMsg').style.display = 'block';
+                    setTimeout(() => { document.getElementById('zoneSavedMsg').style.display = 'none'; }, 3000);
+                })
+                .catch(err => {
+                    alert('Сақтау қатесі: ' + err.message);
+                });
+        }
+
+        function zoneLoadList() {
+            const sel = document.getElementById('zoneCameraSelect');
+            const camId = sel ? sel.value : (activeCameraId || '');
+            fetch('/api/zones/' + camId).then(r => r.json()).then(data => {
+                allZones = data.zones || [];
+                zoneRenderList();
+                zoneRedraw();
+            });
+        }
+
+        function zoneRenderList() {
+            const el = document.getElementById('zoneList');
+            if (allZones.length === 0) {
+                el.innerHTML = '<div class="empty-state">Аймақтар жоқ</div>';
+                return;
+            }
+            let html = '';
+            allZones.forEach((z, i) => {
+                html += `<div class="zone-list-item">
+                    <div class="zone-list-info">
+                        <strong>${z.name}</strong>
+                        <span>${z.points.length} нүкте</span>
+                    </div>
+                    <button class="btn btn-outline" onclick="zoneDelete(${i})" style="padding:6px 12px;font-size:12px;">🗑</button>
+                </div>`;
+            });
+            el.innerHTML = html;
+        }
+
+        // ─── Initialize ──────────────────────────────────────────────
+        loadCameras().then(() => {
+            if (activeCameraId) {
+                connectVideoWS(activeCameraId);
+                const cam = cameras.find(c => c.id === activeCameraId);
+                if (cam) document.getElementById('activeCameraName').textContent = cam.name;
+            }
+            zoneLoadList();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.claude/
+
+# Model files (too large for GitHub)
+*.engine
+*.onnx
+*.pt
+
+# Violation photos
+violations/*.jpg
+violations/*.png
+
+# Misc
+python dashboard.py.txt
+zones_cam-004.json
